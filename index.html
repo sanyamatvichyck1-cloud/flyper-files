@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyper — файлы лаунчера</title>
+  <meta name="description" content="Скачать FlyperLoader.exe для RustMe и дополнительные файлы лаунчера.">
+  <style>
+    :root{--bg:#0c0718;--panel:#151026;--panel2:#1d1535;--line:rgba(192,168,255,.18);--text:#f4efff;--muted:#a99bc9;--accent:#a855f7;--accent2:#e879f9;--green:#5eead4}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,rgba(168,85,247,.28),transparent 36%),radial-gradient(circle at 85% 85%,rgba(232,121,249,.18),transparent 38%),var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+    a{color:inherit}
+    .wrap{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:28px 0 56px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#160820;font-weight:900;font-size:22px;box-shadow:0 0 26px rgba(168,85,247,.45)}
+    .brand b{font-size:18px;letter-spacing:.04em}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+    .back{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:9px 14px;border-radius:10px}
+    .back:hover{color:var(--text);border-color:rgba(232,121,249,.5)}
+    .hero{margin-bottom:30px}
+    .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border:1px solid rgba(94,234,212,.28);border-radius:999px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+    h1{margin:14px 0 10px;font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-.03em}
+    .lead{margin:0;color:var(--muted);font-size:16px;max-width:760px}
+    .grid{display:grid;gap:16px}
+    .file{position:relative;overflow:hidden;padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(29,21,53,.92),rgba(21,16,38,.92));box-shadow:0 16px 48px rgba(0,0,0,.22)}
+    .file.main{border-color:rgba(168,85,247,.46);box-shadow:0 0 0 1px rgba(232,121,249,.12),0 16px 54px rgba(168,85,247,.16)}
+    .file-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .file h2{margin:0;font-size:22px;letter-spacing:-.01em}
+    .badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .badge.v{background:rgba(168,85,247,.18);color:#d8b4fe;border:1px solid rgba(168,85,247,.35)}
+    .badge.o{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--line)}
+    .desc{margin:10px 0 16px;color:var(--muted);font-size:14px}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0;list-style:none}
+    .meta li{font-size:12px;color:#cdbff0;background:rgba(255,255,255,.04);border:1px solid var(--line);padding:5px 9px;border-radius:8px}
+    .sha-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+    .sha{font-family:Consolas,"Courier New",monospace;font-size:11px;color:#bcaee0;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+    .copy{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:11px;padding:7px 10px;border-radius:8px}
+    .copy:hover{color:var(--text);border-color:rgba(232,121,249,.45)}
+    .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border-radius:12px;text-decoration:none;font-weight:800;font-size:14px;transition:.16s ease}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#190a25;box-shadow:0 10px 28px rgba(168,85,247,.28)}
+    .btn.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn.ghost{background:rgba(255,255,255,.045);border:1px solid var(--line);color:var(--text)}
+    .btn.ghost:hover{border-color:rgba(232,121,249,.5)}
+    .btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .note{margin:22px 0 0;padding:16px 18px;border:1px solid rgba(94,234,212,.2);border-radius:14px;background:rgba(94,234,212,.055);color:#bfeee2;font-size:13px}
+    footer{margin-top:30px;color:#8577a5;font-size:12px;text-align:center}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);padding:11px 16px;border:1px solid var(--line);border-radius:11px;background:#1b1232;color:var(--text);font-size:13px;opacity:0;pointer-events:none;transition:.2s ease;z-index:10}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media (max-width:600px){.wrap{padding-top:18px}.file{padding:19px}.btn{width:100%}.actions{gap:9px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://sanyamatvichyck1-cloud.github.io/flyper-site/" aria-label="Flyper">
+        <span class="logo">F</span>
+        <span><b>FLYPER</b><small>client for RustMe</small></span>
+      </a>
+      <a class="back" href="https://sanyamatvichyck1-cloud.github.io/flyper-site/">На главный сайт</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="kicker">Загрузка файлов</span>
+        <h1>Файлы лаунчера</h1>
+        <p class="lead">Основной файл — <strong>FlyperLoader.exe</strong>. Клиент RustMe и запуск Java уже внутри лоадера: скачай exe, войди по ключу и нажми «Запустить».</p>
+      </section>
+
+      <div class="grid">
+        <article class="file main">
+          <div class="file-top">
+            <h2>FlyperLoader.exe</h2>
+            <span class="badge v">Основной · Windows 10/11 x64</span>
+          </div>
+          <p class="desc">Единый лоадер Flyper для RustMe. При каждом запуске игры сам распаковывает встроенный клиент во временную папку и удаляет его после закрытия RustMe. Если на ПК нет Java 25, скачает её автоматически.</p>
+          <ul class="meta">
+            <li>Версия 1.0</li>
+            <li>775,6 МБ</li>
+            <li>Один exe</li>
+            <li>Клиент и Obsidian GUI внутри</li>
+          </ul>
+          <div class="sha-row">
+            <code class="sha">DB4FB8731A260E5D9C9F4EB7772720285AFAEE47554EE6E674B29CB4D2558F5B</code>
+            <button class="copy" type="button" data-copy="DB4FB8731A260E5D9C9F4EB7772720285AFAEE47554EE6E674B29CB4D2558F5B">Скопировать SHA-256</button>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/sanyamatvichyck1-cloud/flyper-site/releases/latest/download/FlyperLoader.exe" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>
+              Скачать FlyperLoader.exe
+            </a>
+            <a class="btn ghost" href="https://sanyamatvichyck1-cloud.github.io/flyper-site/">Сайт Flyper</a>
+          </div>
+        </article>
+
+        <article class="file">
+          <div class="file-top">
+            <h2>client-pack.zip</h2>
+            <span class="badge o">Дополнительно</span>
+          </div>
+          <p class="desc">Архив клиента RustMe отдельным файлом — на случай ручной установки или резервной копии. Обычным пользователям он не нужен: клиент уже вшит в FlyperLoader.exe.</p>
+          <ul class="meta">
+            <li>774,4 МБ</li>
+            <li>Архив клиента</li>
+          </ul>
+          <div class="sha-row">
+            <code class="sha">24bd71c367c82fa2167c660e7d4a2d179023b53629eb9a1d1055b8903e8828c6</code>
+            <button class="copy" type="button" data-copy="24bd71c367c82fa2167c660e7d4a2d179023b53629eb9a1d1055b8903e8828c6">Скопировать SHA-256</button>
+          </div>
+          <div class="actions">
+            <a class="btn ghost" href="https://github.com/sanyamatvichyck1-cloud/flyper-site/releases/latest/download/client-pack.zip" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>
+              Скачать client-pack.zip
+            </a>
+          </div>
+        </article>
+
+        <article class="file">
+          <div class="file-top">
+            <h2>java25.zip</h2>
+            <span class="badge o">Дополнительно</span>
+          </div>
+          <p class="desc">Java 25 runtime для офлайн-запуска. Лоадер умеет скачать её сам, но этот архив можно положить вручную, если на ПК нет Java 25 или интернет ограничен.</p>
+          <ul class="meta">
+            <li>138,2 МБ</li>
+            <li>Java 25 runtime</li>
+          </ul>
+          <div class="sha-row">
+            <code class="sha">7b5aa132bcdbd3e171637719d8475a3773618defb093426c0cbc8502baa5024d</code>
+            <button class="copy" type="button" data-copy="7b5aa132bcdbd3e171637719d8475a3773618defb093426c0cbc8502baa5024d">Скопировать SHA-256</button>
+          </div>
+          <div class="actions">
+            <a class="btn ghost" href="https://github.com/sanyamatvichyck1-cloud/flyper-site/releases/latest/download/java25.zip" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>
+              Скачать java25.zip
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="note">Нужна только одна кнопка: <strong>FlyperLoader.exe</strong>. Остальные файлы — резерв для ручной настройки. Все загрузки идут с GitHub Releases репозитория <a href="https://github.com/sanyamatvichyck1-cloud/flyper-site/releases/tag/v1.0">flyper-site</a>.</p>
+    </main>
+
+    <footer>Flyper · RustMe · файлы лаунчера</footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      var toastEl = document.getElementById('toast');
+      var timer = null;
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+      var buttons = document.querySelectorAll('.copy');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener('click', function () {
+          var value = this.getAttribute('data-copy') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(function () { toast('SHA-256 скопирован'); }, function () { toast('Не удалось скопировать'); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = value;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); toast('SHA-256 скопирован'); } catch (e) { toast('Не удалось скопировать'); }
+            ta.remove();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
